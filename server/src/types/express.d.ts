@@ -1,0 +1,15 @@
+export interface AuthUserPayload {
+  userId: string;
+  email: string;
+}
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: AuthUserPayload;
+      requestId?: string;
+    }
+  }
+}
+
+export {};
